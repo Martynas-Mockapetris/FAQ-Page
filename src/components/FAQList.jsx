@@ -1,4 +1,5 @@
 import FAQItem from './FAQItem';
+import faqData from '../data/faqData';
 
 const FAQList = ({ toggleDarkMode, darkMode }) => {
   return (
@@ -10,12 +11,19 @@ const FAQList = ({ toggleDarkMode, darkMode }) => {
             <i className="bx bx-shrink-right text-lg"></i>
             <span>Expand All</span>
           </button>
-          <button onClick={toggleDarkMode} className="w-10 h-10 flex items-center justify-center rounded-full bg-gradient-to-r from-gray-200 to-gray-300 dark:from-gray-700 dark:to-gray-900 dark:text-gray-200 text-gray-700 hover:shadow-md focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 transition-all duration-300 cursor-pointer">
+          <button
+            onClick={toggleDarkMode}
+            className="w-10 h-10 flex items-center justify-center rounded-full bg-gradient-to-r from-gray-200 to-gray-300 dark:from-gray-700 dark:to-gray-900 dark:text-gray-200 text-gray-700 hover:shadow-md focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 transition-all duration-300 cursor-pointer"
+          >
             <i className={`bx text-xl ${darkMode ? 'bx-sun text-yellow-400' : 'bx-moon'}`}></i>
           </button>
         </div>
       </div>
-      <FAQItem />
+      <div className="bg-white/80 dark:bg-gray-800/80 rounded-lg shadow-md border border-indigo-500/50 dark:border-indigo-800/50 overflow-hidden transition-all duration-300">
+        {faqData.map((item) => (
+          <FAQItem key={item.idx} item={item} />
+        ))}
+      </div>
     </div>
   );
 };
