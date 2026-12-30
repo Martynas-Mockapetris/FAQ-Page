@@ -14,8 +14,10 @@ const FAQItem = ({ item, onClick, open }) => {
         onClick={() => onClick(item.id)}
       >
         <span className="text-lg font-medium pr-6">{item.question}</span>
-        <div className="shrink-0 flex items-center justify-center w-8 min-w-8 aspect-square rounded-full bg-gray-200 dark:bg-gray-700 transition-all duration-200">
-          <i className={`bx ${open ? 'bx-minus' : 'bx-plus'} text-gray-500 dark:text-gray-400`}></i>
+        <div
+          className={`shrink-0 flex items-center justify-center w-8 min-w-8 aspect-square rounded-full ${open ? 'bg-linear-to-r from-indigo-600/75 to-purple-600/75 dark:from-indigo-500 dark:to-purple-500 shadow-md' : 'bg-gray-200 dark:bg-gray-700'}`}
+        >
+          <i className={`bx ${open ? 'bx-minus' : 'bx-plus'} ${open ? 'text-white' : 'text-gray-900 dark:text-gray-400'}`}></i>
         </div>
       </button>
       <div className="overflow-hidden transition-all duration-200 ease-out" id={`answer-${item.id}`} ref={answerRef} style={{ maxHeight: open ? answerRef.current?.scrollHeight : 0, opacity: open ? 1 : 0 }}>
