@@ -4,4 +4,13 @@
   font-family: 'Montserrat', sans-serif;
 }
 
+html::-webkit-scrollbar {
+  display: none;
+}
+
+html {
+  -ms-overflow-style: none; /* Hide scrollbar for IE and Edge */
+  scrollbar-width: none; /* Hide scrollbar for Firefox */
+}
+
 @custom-variant dark (&:where(dark., .dark *));
